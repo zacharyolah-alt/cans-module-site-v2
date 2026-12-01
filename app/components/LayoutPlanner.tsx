@@ -1004,8 +1004,12 @@ export default function LayoutPlanner({ planner }: { planner: any }) {
               "repeat(auto-fit, minmax(300px, 1fr))",
           }}
         >
-          {filteredModules
+         {filteredModules
   .filter((m: any) => !isPolygonModule(m))
+  .sort((a: any, b: any) =>
+    (moduleNumberMap[a.id] ?? Infinity) -
+    (moduleNumberMap[b.id] ?? Infinity)
+  )
   .map((m: any) => {
             const isIncluded =
               !!layoutIncluded[m.id];
