@@ -569,6 +569,9 @@ const filteredModules = useMemo(() => {
   });
 
   return [...filtered].sort((a, b) => {
+        if (sortOrder === "Module Number") {
+      return Number(a.module_number) - Number(b.module_number);
+    }
     if (sortOrder === "Newest First") {
       return (
         Date.parse(b.created_at || "") -
@@ -4137,7 +4140,9 @@ button {
     <option value="Manual Order">
       Manual Order
     </option>
-
+<option value="Module Number">
+  Module Number (Low to High)
+</option>
     <option value="Newest First">
       Newest → Oldest
     </option>
