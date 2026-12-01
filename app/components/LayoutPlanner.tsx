@@ -1006,10 +1006,19 @@ export default function LayoutPlanner({ planner }: { planner: any }) {
         >
          {filteredModules
   .filter((m: any) => !isPolygonModule(m))
-  .sort((a: any, b: any) =>
+ .sort((a: any, b: any) => {
+  const aIncluded = !!layoutIncluded[a.id];
+  const bIncluded = !!layoutIncluded[b.id];
+
+  if (aIncluded !== bIncluded) {
+    return aIncluded ? -1 : 1;
+  }
+
+  return (
     (moduleNumberMap[a.id] ?? Infinity) -
     (moduleNumberMap[b.id] ?? Infinity)
-  )
+  );
+})
   .map((m: any) => {
             const isIncluded =
               !!layoutIncluded[m.id];
