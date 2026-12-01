@@ -814,7 +814,7 @@ export default function LayoutPlanner({ planner }: { planner: any }) {
                 <text
   className="svgNumberText"
   x={numberPosition.x}
-  y={numberPosition.y}
+  y={numberPosition.y - 25}
   style={{
     fontSize: "28px",
     fontWeight: 900,
