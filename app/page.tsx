@@ -7814,7 +7814,9 @@ previewSize.outerRadius ? (
 
   <span className="status">{m.status || "Planning"}</span>
 </div>
-                <h3>{m.module_name}</h3>
+                <h3>
+  #{moduleNumberMap[m.id]} — {m.module_name}
+</h3>
                 <p>
                   <b>Owner:</b> {m.owner_name}
                 </p>
