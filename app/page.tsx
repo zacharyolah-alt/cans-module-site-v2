@@ -808,23 +808,13 @@ function addStraightFromTurnout(
   ]);
 }
 
-  const moduleNumberMap = useMemo(() => {
-    const sortedModules = [...modules].sort((a, b) => {
-      const aTime = Date.parse(a.created_at || "");
-      const bTime = Date.parse(b.created_at || "");
-
-      if (!Number.isNaN(aTime) && !Number.isNaN(bTime) && aTime !== bTime) {
-        return aTime - bTime;
-      }
-
-      return String(a.id || "").localeCompare(String(b.id || ""));
-    });
-
-    return sortedModules.reduce((map: any, module: any, index: number) => {
-      map[module.id] = index + 1;
-      return map;
-    }, {});
-  }, [modules]);
+  
+    const moduleNumberMap = useMemo(() => {
+  return modules.reduce((map: any, module: any) => {
+    map[module.id] = module.module_number;
+    return map;
+  }, {});
+}, [modules]);
 
   const layoutModules = useMemo(() => {
     return filteredModules.filter((module: any) => layoutIncluded[module.id]);
