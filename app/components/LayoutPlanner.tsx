@@ -812,10 +812,15 @@ export default function LayoutPlanner({ planner }: { planner: any }) {
                 )}
 
                 <text
-                  className="svgNumberText"
-                  x={numberPosition.x}
-                  y={numberPosition.y}
-                >
+  className="svgNumberText"
+  x={numberPosition.x}
+  y={numberPosition.y}
+  style={{
+    fontSize: "28px",
+    fontWeight: 900,
+    fill: "#000000",
+  }}
+>
                   {moduleNumberMap[m.id] ?? ""}
                 </text>
 
